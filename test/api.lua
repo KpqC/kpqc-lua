@@ -1,7 +1,7 @@
 local kpqc = require("kpqc")
 
 local message = "release-manifest:v3"
-local context = "kpqc-lua"
+local context = "test-suite"
 
 local function expect_error(operation)
    local ok = pcall(operation)

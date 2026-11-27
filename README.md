@@ -73,8 +73,11 @@ assert(inbound == outbound.shared_secret)
 ## Data and failures
 
 Keys, signatures, ciphertexts, messages, contexts, and shared secrets are Lua
-strings and may contain zero bytes. Native operation failures and invalid input
-lengths raise Lua errors. Invalid signatures return `false`.
+strings and may contain zero bytes. Incorrect key or ciphertext lengths and
+contexts longer than 255 bytes raise Lua errors. Failures during key generation,
+signing, encapsulation, or decapsulation also raise Lua errors. Signature
+verification returns `false` for invalid signatures, including signatures of
+the wrong length, and for failures reported by the native verifier.
 
 NTRU+ rejects non-canonical public keys and invalid ciphertexts. SMAUG-T uses
 implicit rejection and returns a replacement secret for an invalid ciphertext;
